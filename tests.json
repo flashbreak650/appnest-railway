@@ -1,0 +1,73 @@
+[
+  {
+    "name": "Admin access is restricted to the configured administrator",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "server-side admin email authorization",
+      "admin dashboard overview"
+    ],
+    "description": "Verifies that only the account matching the protected admin email can load admin data.",
+    "steps": [
+      "Sign in as an account not matching APPNEST_ADMIN_EMAIL",
+      "Open the Admin dashboard"
+    ],
+    "expected": "The server denies access and no admin records are returned."
+  },
+  {
+    "name": "Administrator can hide and republish an app",
+    "viewport": "mobile",
+    "covers": [
+      "app visibility management",
+      "public directory visibility"
+    ],
+    "description": "Verifies admin can switch an app between published and hidden states.",
+    "setup": [
+      "Create a published app"
+    ],
+    "steps": [
+      "Open Admin dashboard",
+      "Hide the app",
+      "Refresh the public directory",
+      "Publish the app again"
+    ],
+    "expected": "Hidden apps disappear from the public directory and republished apps appear again."
+  },
+  {
+    "name": "Administrator can delete an app and its media",
+    "viewport": "desktop",
+    "covers": [
+      "app deletion",
+      "uploaded APK and image cleanup",
+      "destructive action confirmation"
+    ],
+    "description": "Verifies confirmed deletion removes an app record and its associated uploaded files.",
+    "setup": [
+      "Create an app with APK and images"
+    ],
+    "steps": [
+      "Open Admin dashboard",
+      "Delete the app",
+      "Confirm deletion"
+    ],
+    "expected": "The app is removed from admin listings and its associated uploaded files are deleted."
+  },
+  {
+    "name": "Administrator can moderate reviews",
+    "viewport": "mobile",
+    "covers": [
+      "review moderation",
+      "review deletion"
+    ],
+    "description": "Verifies admin can remove an inappropriate review.",
+    "setup": [
+      "Create an app review"
+    ],
+    "steps": [
+      "Open Admin dashboard",
+      "Delete the review",
+      "Refresh the review list"
+    ],
+    "expected": "The deleted review no longer appears."
+  }
+]
